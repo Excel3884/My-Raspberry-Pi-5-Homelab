@@ -1,30 +1,30 @@
 
 # Table of Contents
 
-1.  [Introduction](#org570ea8e)
-2.  [Setup](#org0b9025e)
-3.  [Prerequisites](#orgd0702d5)
-    1.  [Docker](#org8123015)
-    2.  [Tailscale](#org02a64a0)
-4.  [Services](#orgf8941e0)
-    1.  [Portainer](#org11e2fca)
-    2.  [Nextcloud](#org4c2f1ca)
-    3.  [Nextcloud Whiteboard](#org665fcc0)
-    4.  [Bitwarden](#org946d309)
-    5.  [FreshRSS](#org2742b1d)
-    6.  [Super Productivity](#orgb1f03b2)
-5.  [Backups](#orgb0350a6)
+1.  [Introduction](#org2d37a24)
+2.  [Setup](#org66af51f)
+3.  [Prerequisites](#org063d554)
+    1.  [Docker](#org6a57e2a)
+    2.  [Tailscale](#org29549db)
+4.  [Services](#org25cdfb7)
+    1.  [Portainer](#org7b91700)
+    2.  [Nextcloud](#org7962e04)
+    3.  [Nextcloud Whiteboard](#org4bb2922)
+    4.  [Bitwarden](#org504bc7b)
+    5.  [FreshRSS](#org31716eb)
+    6.  [Super Productivity](#org26e79c5)
+5.  [Backups](#org349d909)
 
 
 
-<a id="org570ea8e"></a>
+<a id="org2d37a24"></a>
 
 # Introduction
 
 In this repository, I have listed all the steps I have taken to configure my Raspberry Pi 5 as a homelab server. This README file serves as documentation that I can get back to if I want to look something up. I hope this documentation/guide will be useful to others as well.
 
 
-<a id="org0b9025e"></a>
+<a id="org66af51f"></a>
 
 # Setup
 
@@ -34,12 +34,12 @@ In this repository, I have listed all the steps I have taken to configure my Ras
 -   **Storage:** (Official) Raspberry Pi Flash Drive 256GB
 
 
-<a id="orgd0702d5"></a>
+<a id="org063d554"></a>
 
 # Prerequisites
 
 
-<a id="org8123015"></a>
+<a id="org6a57e2a"></a>
 
 ## Docker
 
@@ -60,7 +60,7 @@ Adding the user to the docker group:
 Then exit and log back in to be added to the Docker group.
 
 
-<a id="org02a64a0"></a>
+<a id="org29549db"></a>
 
 ## Tailscale
 
@@ -75,12 +75,12 @@ Starting Tailscale:
     sudo tailscale up
 
 
-<a id="orgf8941e0"></a>
+<a id="org25cdfb7"></a>
 
 # Services
 
 
-<a id="org11e2fca"></a>
+<a id="org7b91700"></a>
 
 ## Portainer
 
@@ -99,7 +99,7 @@ Starting Portainer using Docker:
 Then Portainer can be accessed at `http://<my-hostname>:9000`, where `my-hostname` is the hostname of your Raspberry Pi.
 
 
-<a id="org4c2f1ca"></a>
+<a id="org7962e04"></a>
 
 ## Nextcloud
 
@@ -134,7 +134,7 @@ Choose PostgreSQL for database and use `postgres` for username, database name an
 Use the password that you configured for the database when you ran the container.
 
 
-<a id="org665fcc0"></a>
+<a id="org4bb2922"></a>
 
 ## Nextcloud Whiteboard
 
@@ -157,7 +157,7 @@ You will notice that there is a red WiFi icon in the bottom right corner indicat
 After saving the settings, you should see a confirmation message upon successful configuration.
 
 
-<a id="org946d309"></a>
+<a id="org504bc7b"></a>
 
 ## Bitwarden
 
@@ -187,17 +187,17 @@ The Vaultwarden container can finally be deployed to support HTTPS, by passing t
 
 **Update:** I discovered later that there is an easier way to do this. It can also be applied to any other docker container:
 
-    sudo tailscale serve --bg --https://127.0.0.1:<port> # where port is the assigned, http port via the docker command or portainer
+    sudo tailscale serve --bg --https=8443 http://127.0.0.1:<port> # where port is the assigned http port via the docker command or portainer
 
 More information about the `serve` command may be found [here](https://tailscale.com/docs/reference/tailscale-cli/serve).
 
 
-<a id="org2742b1d"></a>
+<a id="org31716eb"></a>
 
 ## FreshRSS
 
 
-<a id="orgb1f03b2"></a>
+<a id="org26e79c5"></a>
 
 ## Super Productivity
 
@@ -214,7 +214,7 @@ Furthermore, configuring SuperProductivity Sync requires a separate app password
 Finally, make sure there is a folder in the root of your Nextcloud files having the same name as the one in the Sync Folder Path you specified in the configuration. SuperProductivity won&rsquo;t create the folder for you automatically.
 
 
-<a id="orgb0350a6"></a>
+<a id="org349d909"></a>
 
 # Backups
 
