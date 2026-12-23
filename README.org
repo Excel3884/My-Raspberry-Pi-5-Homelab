@@ -146,8 +146,11 @@ docker run -d -e ROCKET_TLS='{certs="/ssl/<machine-name>.<tailnet-name>.ts.net.c
 
 *Update:* I discovered later that there is an easier way to do this. It can also be applied to any other docker container:
 #+begin_src bash
-sudo tailscale serve --bg --https://127.0.0.1:<port> # where port is the assigned, http port via the docker command or portainer
+sudo tailscale serve --bg --https=8443 http://127.0.0.1:<port> # where port is the assigned http port via the docker command or portainer
 #+end_src
+
+#+RESULTS:
+
 More information about the =serve= command may be found [[https://tailscale.com/docs/reference/tailscale-cli/serve][here]].
 
 ** FreshRSS
